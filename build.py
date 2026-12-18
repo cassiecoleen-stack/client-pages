@@ -127,9 +127,9 @@ def main():
     for cid, c in roster.items():
         if cid not in links: links[cid] = {"name": c.get("name"), "token": secrets.token_hex(8)}
         links[cid]["name"] = c.get("name")
-        if not links[cid].get("path"):  # readable link: client name + short private code, fixed once made
+        if not links[cid].get("path"):  # link is the client's name (KC's choice), fixed once made
             slug = re.sub(r"[^a-z0-9]+", "-", (c.get("name") or cid).lower()).strip("-") or "client"
-            links[cid]["path"] = f'{slug}-{links[cid]["token"][:6]}'
+            links[cid]["path"] = slug if all(v.get("path") != slug for k, v in links.items() if k != cid) else f'{slug}-{links[cid]["token"][:4]}'
         name = (c.get("name") or "").strip().lower()
         rels = [r for r in releases.values() if (r.get("title") or "").strip() and (r.get("clientId") == cid or (not r.get("clientId") and name and (r.get("artist") or "").strip().lower() == name))]
         rels.sort(key=lambda r: (pdate(r.get("date")) is None, r.get("date") or ""))
