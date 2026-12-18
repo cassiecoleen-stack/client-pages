@@ -2,26 +2,21 @@
   "damithurnam": {
     "name": "Damithurnam",
     "token": "8672e695053b2c4a",
-    "removed": true
+    "path": "damithurnam-8672e6"
   },
   "fiokee": {
     "name": "Fiokee",
     "token": "fb4449d1743a9fce",
-    "removed": true
+    "path": "fiokee-fb4449"
   },
   "irockclassic": {
     "name": "iRockClassic",
     "token": "cc345408575a6686",
-    "removed": true
+    "path": "irockclassic-cc3454"
   },
   "loch": {
     "name": "Loch",
     "token": "a2d0a2a5d98f8ad9",
-    "removed": true
-  },
-  "d": {
-    "name": "Damithurnam",
-    "token": "f1399d209bdd0ca1",
-    "path": "damithurnam-f1399d"
+    "path": "loch-a2d0a2"
   }
 }
