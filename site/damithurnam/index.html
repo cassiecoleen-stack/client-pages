@@ -2,27 +2,62 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow"><title>Damithurnam · Client page</title>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<style>:root{color-scheme:light dark;--bg:light-dark(#fff,#121212);--ink:light-dark(#111,#f2f2f2);--mute:light-dark(#6b6b6b,#a3a3a3);--line:light-dark(#e4e4e4,#2c2c2c);--soft:light-dark(#f4f4f4,#202020)}
-*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif}
-h1,h2,h3{font-family:Oswald,"Arial Narrow",sans-serif;font-weight:500;margin:0;line-height:1.1}
-a{color:inherit;text-underline-offset:3px}
-.cover{background:#0b0b0b;color:#fff}.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
-.cover .wrap{padding-top:22px;padding-bottom:34px}.brand{font:500 15px Oswald,sans-serif;text-transform:uppercase;opacity:.75}
-.cover h1{font-size:clamp(46px,9vw,96px);font-weight:600;text-transform:uppercase;line-height:1;margin-top:34px}
-.cover p{margin:10px 0 0;opacity:.7;font-size:14px}
-.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:18px;padding:34px 0;border-bottom:1px solid var(--line)}
-.nums b{display:block;font:500 clamp(38px,5vw,52px)/1.05 Oswald,sans-serif}.nums span{font-size:13px;color:var(--mute)}
-.rel{padding:44px 0;border-bottom:1px solid var(--line)}
-.rel h2{font-size:clamp(34px,5vw,54px)}.meta{color:var(--mute);margin:6px 0 22px}
-.big{display:flex;gap:48px;flex-wrap:wrap;margin-bottom:12px}.big b{display:block;font:500 clamp(48px,7vw,76px)/1 Oswald,sans-serif}.big span{font-size:13px;color:var(--mute)}
-.prog{height:8px;border-radius:99px;background:var(--soft);overflow:hidden;margin:8px 0 28px}.prog i{display:block;height:100%;background:var(--ink)}
-.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px}
-.box{border:1px solid var(--line);border-radius:14px;padding:18px 20px}
-.box h3{font-size:21px;padding-bottom:10px;margin-bottom:10px;border-bottom:1px solid var(--line)}
-ul{list-style:none;margin:0;padding:0}li{padding:6px 0;display:flex;gap:10px;align-items:flex-start}
-.ck{flex:none;width:18px;height:18px;border:1.5px solid var(--ink);border-radius:4px;margin-top:3px;display:grid;place-items:center;font-size:12px}
-.done .ck{background:var(--ink);color:var(--bg)}.done span{text-decoration:line-through;color:var(--mute)}
-table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}th{font-weight:500;color:var(--mute);font-size:13px}
-.day{font:500 16px Oswald,sans-serif;min-width:64px;flex:none}.small{font-size:13px;color:var(--mute)}
-.links{display:flex;flex-wrap:wrap;gap:8px}.links a{border:1px solid var(--line);border-radius:999px;padding:6px 14px;text-decoration:none;font-size:14px}
-.empty{padding:60px 0;color:var(--mute)}footer{padding:34px 0 50px;font-size:13px;color:var(--mute)}</style></head><body><header class="cover"><div class="wrap"><p class="brand">Cassie Not Cassie · Client page</p><h1>Damithurnam</h1><p>Updated Dec 18, 2026</p></div></header><main class="wrap"><div class="nums"><div><b>9.2K</b><span>Spotify monthly listeners</span></div><div><b>2,990</b><span>Instagram followers</span></div><div><b>40K</b><span>TikTok followers</span></div><div><b>279K</b><span>Top track streams</span></div></div><p class="small">Numbers as of Dec 17, 2026</p><p class="empty">No release plans yet. They’ll show up here as soon as we start one.</p><footer>Questions? Message Cassie.</footer></main></body></html>
+<style>:root{color-scheme:light dark;--bg:light-dark(#fff,#121212);--panel:light-dark(#fff,#181818);--soft:light-dark(#f4f4f4,#202020);--line:light-dark(#e4e4e4,#2c2c2c);--ink:light-dark(#111,#f2f2f2);--mute:light-dark(#6b6b6b,#a3a3a3)}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Oswald,"Arial Narrow",sans-serif;font-weight:500;margin:0;line-height:1.1}a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.cover{position:relative;height:clamp(84px,12vw,132px);background:#0b0b0b;overflow:hidden;display:flex;align-items:flex-end}
+.tick{white-space:nowrap;color:#fff;font:500 clamp(15px,1.6vw,19px) Oswald,sans-serif;text-transform:uppercase;padding:0 0 14px;opacity:.9;animation:tick 40s linear infinite}
+@keyframes tick{to{transform:translateX(-50%)}}@media(prefers-reduced-motion:reduce){.tick{animation:none}}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.top{padding-top:36px;padding-bottom:26px}.top h1{font-size:clamp(44px,7vw,76px);font-weight:600;text-transform:uppercase;line-height:1}.top p{margin:6px 0 0;color:var(--mute)}
+#side{position:fixed;left:0;top:0;bottom:0;width:250px;background:var(--bg);border-right:1px solid var(--line);overflow-y:auto;z-index:6;padding:14px 10px;transform:translateX(-100%);transition:transform .2s}
+.ws{display:flex;align-items:center;gap:10px;font-weight:600;padding:6px 8px 14px}.ws i{width:26px;height:26px;border-radius:7px;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-style:normal;font-size:13px;flex:none}
+#side a{display:flex;align-items:center;gap:9px;min-height:36px;padding:4px 8px;border-radius:8px;text-decoration:none;font-size:14px}#side a:hover{background:var(--soft)}
+#side .sh{font-size:12px;color:var(--mute);margin:16px 8px 4px}#side .sub{padding-left:26px;color:var(--mute);font-size:13.5px}
+#scrim{position:fixed;inset:0;background:rgba(0,0,0,.3);z-index:5;display:none}body.side-on #side{transform:none}body.side-on #scrim{display:block}
+#menuBtn{position:absolute;top:12px;left:12px;min-width:44px;min-height:44px;border-radius:10px;border:1px solid rgba(255,255,255,.5);background:transparent;color:#fff;font-size:20px;cursor:pointer}
+@media(min-width:900px){#side{transform:none}body{padding-left:250px}#menuBtn,#scrim{display:none!important}}
+.hgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding-bottom:36px}
+@media(max-width:1100px){.hgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:640px){.hgrid{grid-template-columns:minmax(0,1fr)}.span2{grid-column:auto!important}}
+.span2{grid-column:span 2}.full{grid-column:1/-1}
+.hp,.box{border:1px solid var(--line);border-radius:14px;padding:20px 22px;scroll-margin-top:16px}
+.hp h2,.box h2{font:500 21px Oswald,sans-serif;display:flex;align-items:center;gap:10px;padding-bottom:12px;margin-bottom:10px;border-bottom:1px solid var(--line)}
+.hp h2 small,.box h2 small{color:var(--mute);font:500 13px Inter,sans-serif;margin-left:auto}
+.hp.dark{background:#0b0b0b;color:#f2f2f2;border-color:#2c2c2c}.hp.dark h2{border-color:#2c2c2c}
+.hk{margin:0;font-size:13px;opacity:.7}.ht{display:block;font:500 clamp(30px,3.6vw,44px)/1.1 Oswald,sans-serif;color:inherit;text-decoration:none;margin:6px 0 18px}
+.hrow{display:flex;gap:44px;flex-wrap:wrap;margin-bottom:12px}.hnum{font:500 clamp(48px,5.5vw,72px)/1 Oswald,sans-serif;margin:0}.hrow span{font-size:13px;opacity:.7}
+.prog{height:8px;border-radius:99px;background:var(--soft);overflow:hidden;margin:6px 0}.prog i{display:block;height:100%;background:var(--ink)}.prog.inv{background:#333}.prog.inv i{background:#fff}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:20px 18px;padding-top:6px}
+.stats b{display:block;font:500 clamp(36px,4vw,50px)/1.05 Oswald,sans-serif}.stats span{display:block;font-size:13px;color:var(--mute)}.stats em{font-style:normal;font-size:13px;font-weight:600}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:24px}
+.ch h3{font:500 15px Inter,sans-serif;color:var(--mute);margin-bottom:2px}.ch b{font:500 26px Oswald,sans-serif}
+.plot{position:relative;height:120px;margin-top:8px;border-bottom:1px solid var(--line)}.plot svg{display:block;width:100%;height:100%;overflow:visible}
+.plot path{fill:none;stroke:var(--ink);stroke-width:2;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+.plot .dot,.plot .hx{position:absolute;width:10px;height:10px;border-radius:50%;background:var(--ink);border:2px solid var(--bg);transform:translate(-50%,50%);pointer-events:none}
+.plot .vl{position:absolute;top:0;bottom:0;width:1px;background:var(--line);pointer-events:none}
+.tip{position:absolute;top:-6px;transform:translate(-50%,-100%);background:var(--ink);color:var(--bg);font-size:12px;padding:4px 8px;border-radius:6px;white-space:nowrap;pointer-events:none}
+.ax{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);margin-top:4px}
+details{margin-top:6px;font-size:13px;color:var(--mute)}summary{cursor:pointer;min-height:32px;display:flex;align-items:center}
+.wait{color:var(--mute);margin:4px 0}
+ul{list-style:none;margin:0;padding:0}.hl li{display:flex;gap:10px;align-items:flex-start;padding:6px 0;min-height:34px}
+.ck{flex:none;width:18px;height:18px;border:1.5px solid currentColor;border-radius:4px;margin-top:3px;display:grid;place-items:center;font-size:12px}
+.done .ck{background:var(--ink);color:var(--bg);border-color:var(--ink)}.done>span:last-child{text-decoration:line-through;color:var(--mute)}
+.hday{font:500 16px Oswald,sans-serif;min-width:60px;flex:none}small,.small{color:var(--mute);font-size:13px}
+.links{display:flex;flex-wrap:wrap;gap:8px}.links a{border:1px solid var(--line);border-radius:8px;padding:6px 12px;text-decoration:none;font-size:14px}.links a:hover{background:var(--soft)}
+.rel{padding:8px 0 40px}.rel>h2{font-size:clamp(34px,5vw,54px);text-transform:none}.meta{color:var(--mute);margin:6px 0 18px}
+.rgrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;align-items:start}.rgrid>div{display:grid;gap:16px}@media(max-width:860px){.rgrid{grid-template-columns:minmax(0,1fr)}}
+.sec{font:500 13px Inter,sans-serif;color:var(--mute);text-transform:uppercase;letter-spacing:.08em;margin:10px 0 14px}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}th{font-weight:500;color:var(--mute);font-size:13px}
+footer{padding:20px 0 50px;font-size:13px;color:var(--mute)}</style></head><body><nav id="side" aria-label="Page sections"><div class="ws"><i>C</i>Cassie Not Cassie</div><a href="#dash">Dashboard</a><a href="#numbers">Numbers</a></nav><div id="scrim"></div><header><div class="cover"><button id="menuBtn" type="button" aria-label="Open menu">☰</button><div class="tick" aria-hidden="true"> Damithurnam &nbsp;|&nbsp; Numbers &nbsp;|&nbsp; Releases &nbsp;|&nbsp; Tasks &nbsp;|&nbsp; Content calendar &nbsp;|&nbsp; Goals &nbsp;|&nbsp; Damithurnam &nbsp;|&nbsp; Numbers &nbsp;|&nbsp; Releases &nbsp;|&nbsp; Tasks &nbsp;|&nbsp; Content calendar &nbsp;|&nbsp; Goals &nbsp;|&nbsp; Damithurnam &nbsp;|&nbsp; Numbers &nbsp;|&nbsp; Releases &nbsp;|&nbsp; Tasks &nbsp;|&nbsp; Content calendar &nbsp;|&nbsp; Goals &nbsp;|&nbsp; Damithurnam &nbsp;|&nbsp; Numbers &nbsp;|&nbsp; Releases &nbsp;|&nbsp; Tasks &nbsp;|&nbsp; Content calendar &nbsp;|&nbsp; Goals &nbsp;|&nbsp; Damithurnam &nbsp;|&nbsp; Numbers &nbsp;|&nbsp; Releases &nbsp;|&nbsp; Tasks &nbsp;|&nbsp; Content calendar &nbsp;|&nbsp; Goals &nbsp;|&nbsp;</div></div><div class="wrap top"><h1>Damithurnam</h1><p>Your page from Cassie · Updated Dec 18, 2026</p></div></header><main class="wrap"><div class="hgrid" id="dash"><section class="hp dark"><p class="hk">Next release</p><p class="ht">Coming soon</p><p class="hk">Release plans show up here as soon as we start one.</p></section><section class="hp span2" id="numbers"><h2>Numbers<small>As of Dec 17, 2026</small></h2><div class="stats"><div><b>9.2K</b><span>Spotify monthly listeners</span></div><div><b>2,990</b><span>Instagram followers</span></div><div><b>40K</b><span>TikTok followers</span></div><div><b>279K</b><span>Top track streams</span></div></div></section><section class="hp full"><h2>Growth<small>Updated daily</small></h2><div class="charts"><div class="ch"><h3>Spotify monthly listeners</h3><b>9,200</b><p class="wait">The chart fills in as new numbers come in each day.</p></div><div class="ch"><h3>Instagram followers</h3><b>2,990</b><p class="wait">The chart fills in as new numbers come in each day.</p></div><div class="ch"><h3>TikTok followers</h3><b>40K</b><p class="wait">The chart fills in as new numbers come in each day.</p></div><div class="ch"><h3>Top track streams</h3><b>279K</b><p class="wait">The chart fills in as new numbers come in each day.</p></div></div></section><section class="hp"><h2>This week’s posts</h2><p class="wait">Nothing scheduled this week.</p></section><section class="hp"><h2>Up next<small>0 open</small></h2><p class="wait">All caught up.</p></section><section class="hp"><h2>Your links</h2><div class="links"><a href="https://open.spotify.com/artist/3igSgTyHLjiQP3BbixYOuk" target="_blank" rel="noopener">Spotify ↗</a><a href="https://instagram.com/damithurnam_" target="_blank" rel="noopener">Instagram ↗</a></div></section></div><footer>Questions? Message Cassie.</footer></main><script>
+document.getElementById('menuBtn').onclick=()=>document.body.classList.add('side-on');
+document.getElementById('scrim').onclick=()=>document.body.classList.remove('side-on');
+document.querySelectorAll('#side a').forEach(a=>a.addEventListener('click',()=>document.body.classList.remove('side-on')));
+document.querySelectorAll('.plot').forEach(p=>{const pts=JSON.parse(p.dataset.pts);if(pts.length<2)return;
+const vl=document.createElement('i'),hx=document.createElement('i'),tip=document.createElement('div');vl.className='vl';hx.className='hx';tip.className='tip';
+const show=x=>{const r=p.getBoundingClientRect();let best=pts[0];for(const q of pts)if(Math.abs(q[0]*r.width-x)<Math.abs(best[0]*r.width-x))best=q;
+vl.style.left=hx.style.left=tip.style.left=best[0]*100+'%';hx.style.bottom=best[1]*100+'%';tip.textContent=best[2]+' · '+best[3];p.append(vl,hx,tip)};
+const hide=()=>{vl.remove();hx.remove();tip.remove()};
+p.addEventListener('pointermove',e=>show(e.clientX-p.getBoundingClientRect().left));p.addEventListener('pointerleave',hide);
+p.tabIndex=0;p.addEventListener('focus',()=>show(p.getBoundingClientRect().width));p.addEventListener('blur',hide)});
+</script></body></html>
