@@ -143,6 +143,9 @@ def main():
             if os.path.exists(p): os.remove(p)
             links[cid]["removed"] = True
         else: links[cid].pop("removed", None)
+    keep = {v["path"] for k, v in links.items() if not v.get("removed") and v.get("path")}
+    for e in os.listdir(SITE):  # drop any page folder that is not a current client's
+        if os.path.isdir(os.path.join(SITE, e)) and e not in keep: shutil.rmtree(os.path.join(SITE, e))
     open(os.path.join(SITE, "index.html"), "w").write(page("Cassie Not Cassie", '<main class="wrap"><p class="empty">Nothing to see here.</p></main>'))
     open(os.path.join(SITE, "robots.txt"), "w").write("User-agent: *\nDisallow: /\n")
     open(os.path.join(SITE, "_headers"), "w").write("/*\n  X-Robots-Tag: noindex, nofollow\n  Referrer-Policy: no-referrer\n")
