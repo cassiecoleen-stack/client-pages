@@ -6,7 +6,7 @@ Each input file has one JSON object per line with "id" and "data" (the
 format the app's database export gives). Writes site/ and keeps each
 client's private link in clients.json, so links never change between runs.
 """
-import html, json, os, secrets, sys, datetime
+import html, json, os, re, secrets, shutil, sys, datetime
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SITE = os.path.join(ROOT, "site")
@@ -122,21 +122,24 @@ def main():
     contacts, releases = load(sys.argv[1]), load(sys.argv[2])
     today = datetime.date.fromisoformat(sys.argv[3]) if len(sys.argv) > 3 else datetime.date.today()
     links = json.load(open(LINKS)) if os.path.exists(LINKS) else {}
-    os.makedirs(os.path.join(SITE, "c"), exist_ok=True)
+    shutil.rmtree(os.path.join(SITE, "c"), ignore_errors=True)  # old-style links, replaced by name links
     roster = {cid: c for cid, c in contacts.items() if c.get("roster")}
     for cid, c in roster.items():
         if cid not in links: links[cid] = {"name": c.get("name"), "token": secrets.token_hex(8)}
         links[cid]["name"] = c.get("name")
+        if not links[cid].get("path"):  # readable link: client name + short private code, fixed once made
+            slug = re.sub(r"[^a-z0-9]+", "-", (c.get("name") or cid).lower()).strip("-") or "client"
+            links[cid]["path"] = f'{slug}-{links[cid]["token"][:6]}'
         name = (c.get("name") or "").strip().lower()
         rels = [r for r in releases.values() if (r.get("title") or "").strip() and (r.get("clientId") == cid or (not r.get("clientId") and name and (r.get("artist") or "").strip().lower() == name))]
         rels.sort(key=lambda r: (pdate(r.get("date")) is None, r.get("date") or ""))
         upcoming = [r for r in rels if not pdate(r.get("date")) or pdate(r.get("date")) >= today - datetime.timedelta(days=30)]
-        d = os.path.join(SITE, "c", links[cid]["token"]); os.makedirs(d, exist_ok=True)
+        d = os.path.join(SITE, links[cid]["path"]); os.makedirs(d, exist_ok=True)
         open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(client_html(c, upcoming, today))
     # Clients taken off the roster lose their page.
     for cid in list(links):
         if cid not in roster:
-            p = os.path.join(SITE, "c", links[cid]["token"], "index.html")
+            p = os.path.join(SITE, links[cid].get("path") or os.path.join("c", links[cid]["token"]), "index.html")
             if os.path.exists(p): os.remove(p)
             links[cid]["removed"] = True
         else: links[cid].pop("removed", None)
@@ -145,6 +148,6 @@ def main():
     open(os.path.join(SITE, "_headers"), "w").write("/*\n  X-Robots-Tag: noindex, nofollow\n  Referrer-Policy: no-referrer\n")
     json.dump(links, open(LINKS, "w"), indent=2)
     for cid, v in links.items():
-        if not v.get("removed"): print(f'{v["name"]}: /c/{v["token"]}/')
+        if not v.get("removed"): print(f'{v["name"]}: /{v["path"]}/')
 
 if __name__ == "__main__": main()
