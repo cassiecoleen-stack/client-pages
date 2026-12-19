@@ -87,6 +87,7 @@ h1,h2,h3{font-family:'Bricolage Grotesque',sans-serif;font-weight:500;margin:0;l
 .ax{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);margin-top:4px}
 details{margin-top:6px;font-size:13px;color:var(--mute)}summary{cursor:pointer;min-height:32px;display:flex;align-items:center}
 .wait{color:var(--mute);margin:4px 0}
+.hi .ht{margin:2px 0 4px}.hi .hk{margin-bottom:18px}.hi .stats{padding-bottom:14px;grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}.hi .stats b{white-space:nowrap}.hi ul{border-top:1px solid var(--line);padding-top:10px}.hi li{display:flex;gap:12px;padding:6px 0}.hi li:before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:var(--lime);margin-top:8px}
 ul{list-style:none;margin:0;padding:0}.hl li{display:flex;gap:10px;align-items:flex-start;padding:6px 0;min-height:34px}
 .ck{flex:none;width:18px;height:18px;border:1.5px solid currentColor;border-radius:4px;margin-top:3px;display:grid;place-items:center;font-size:12px}
 .done .ck{background:var(--ink);color:var(--bg);border-color:var(--ink)}.done>span:last-child{text-decoration:line-through;color:var(--mute)}
@@ -195,12 +196,29 @@ def profile_links(c):
         if safe_url(v): out.append((n, v))
     return out
 
+def highlights_ok(c):
+    h = c.get("highlights")
+    return isinstance(h, dict) and any(h.get(k) for k in ("title", "stats", "items"))
+
+def highlights_html(c):
+    """Wins Cassie adds to the contact: a headline, a few big numbers, and a short list."""
+    if not highlights_ok(c): return ""
+    h = c["highlights"]
+    stats = [s for s in (h.get("stats") or []) if isinstance(s, dict) and s.get("value")]
+    items = [i for i in (h.get("items") or []) if isinstance(i, str) and i.strip()]
+    out = ['<section class="hp full hi" id="highlights"><h2>Highlights' + (f'<small>{e(h.get("asof"))}</small>' if h.get("asof") else "") + '</h2>']
+    if h.get("title"): out.append(f'<p class="ht">{e(h["title"])}</p>')
+    if h.get("subtitle"): out.append(f'<p class="hk">{e(h["subtitle"])}</p>')
+    if stats: out.append('<div class="stats">' + "".join(f'<div><b>{e(s["value"])}</b><span>{e(s.get("label"))}</span></div>' for s in stats) + "</div>")
+    if items: out.append("<ul>" + "".join(f"<li><span>{e(i)}</span></li>" for i in items) + "</ul>")
+    return "".join(out) + "</section>"
+
 def client_html(c, rels, today, hist):
     name = c.get("name") or "Client"
     st = c.get("stats") or {}
     nxt = next((r for r in rels if not pdate(r.get("date")) or pdate(r.get("date")) >= today), None)
     side = [f'<nav id="side" aria-label="Page sections"><div class="ws"><i>C</i>Cassie Not Cassie</div>',
-            '<a href="#dash">Dashboard</a><a href="#numbers">Numbers</a>']
+            '<a href="#dash">Dashboard</a><a href="#numbers">Numbers</a>' + ('<a href="#highlights">Highlights</a>' if highlights_ok(c) else '')]
     if rels:
         side.append('<p class="sh">Releases</p>' + "".join(f'<a class="sub" href="#rel-{i}">{e(r.get("title"))}</a>' for i, r in enumerate(rels)))
     side.append("</nav>")
@@ -228,6 +246,7 @@ def client_html(c, rels, today, hist):
     asof = fmt(pdate(st.get("asof"))) or st.get("asof") or ""
     body.append(f'<section class="hp span2" id="numbers"><h2>Numbers<small>{"As of " + e(asof) if asof else ""}</small></h2>'
                 + (f'<div class="stats">{"".join(cells)}</div>' if cells else '<p class="wait">Numbers will show here soon.</p>') + '</section>')
+    body.append(highlights_html(c))
     charts = [chart(label, series[k]) for k, label in STATS if series[k]]
     if charts:
         body.append(f'<section class="hp full"><h2>Growth<small>Updated daily</small></h2><div class="charts">{"".join(charts)}</div></section>')
